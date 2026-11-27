@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover restaurants in Munakata, Japan. Find food that suits your needs.">
+  <title>Munakata Food Guide</title>
+
+  <style>
+    :root {
+      --green: #176b55;
+      --dark: #183d35;
+      --cream: #f7f8f2;
+      --orange: #e89b58;
+      --text: #263c36;
+      --muted: #75827c;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--white);
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e9eee9;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--green);
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .language-button {
+      border: 1px solid var(--green);
+      background: white;
+      color: var(--green);
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 85px 20px;
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(15, 75, 59, .94), rgba(35, 115, 91, .88));
+      color: white;
+    }
+
+    .hero-tag {
+      color: #f7c68d;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #e1eee8;
+      margin: 0 auto;
+      max-width: 600px;
+    }
+
+    .search-section {
+      max-width: 900px;
+      margin: -30px auto 45px;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .search-box {
+      background: white;
+      padding: 12px;
+      border-radius: 14px;
+      display: flex;
+      gap: 10px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.10);
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 12px;
+      font-size: 15px;
+    }
+
+    .search-box button {
+      border: none;
+      background: var(--green);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 0 25px 70px;
+    }
+
+    .section-heading {
+      margin-bottom: 25px;
+    }
+
+    .section-heading small {
+      color: var(--orange);
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+      color: var(--dark);
+      margin-top: 5px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-button {
+      background: white;
+      border: 1px solid #dce5de;
+      color: var(--text);
+      padding: 9px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .filter-button.active,
+    .filter-button:hover {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .restaurant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .restaurant-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid #e8ece8;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .restaurant-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    }
+
+    .restaurant-image {
+      height: 175px;
+      background: #e6eee8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 48px;
+    }
+
+    .restaurant-content {
+      padding: 22px;
+    }
+
+    .category-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 10px;
+      background: #e9f3ed;
+      color: var(--green);
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .restaurant-content h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .restaurant-description {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .restaurant-details {
+      font-size: 13px;
+      color: #68766f;
+      margin-bottom: 15px;
+    }
+
+    .restaurant-details p {
+      margin-bottom: 5px;
+    }
+
+    .restaurant-link {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    .empty-message {
+      text-align: center;
+      padding: 50px 15px;
+      color: var(--muted);
+      display: none;
+    }
+
+    .about {
+      background: #edf3ed;
+      padding: 55px 25px;
+      text-align: center;
+      margin-top: 65px;
+      border-radius: 15px;
+    }
+
+    .about h2 {
+      color: var(--dark);
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .about p {
+      max-width: 650px;
+      margin: auto;
+      color: #68766f;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 15px 5%;
+      }
+
+      nav {
+        gap: 10px;
+      }
+
+      nav a {
+        display: none;
+      }
+
+      .hero {
+        padding: 65px 20px;
+      }
+
+      .search-box button {
+        padding: 10px 15px;
+      }
+
+      main {
+        padding: 0 18px 50px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Munakata<span>.</span> Food Guide</div>
+
+    <nav>
+      <a href="#restaurants" data-en="Restaurants" data-ja="レストラン">Restaurants</a>
+      <a href="#about" data-en="About" data-ja="このサイトについて">About</a>
+      <button class="language-button" id="languageButton">
+        日本語
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-tag">WELCOME TO MUNAKATA</div>
+    <h1 data-en="Discover Food in Munakata"
+         data-ja="宗像の食を発見しよう">
+      Discover Food in Munakata
+    </h1>
+    <p data-en="Find restaurants that match your needs and enjoy the local food culture of Munakata, Japan."
+       data-ja="あなたに合ったレストランを見つけて、福岡県宗像市の食文化を楽しみましょう。">
+      Find restaurants that match your needs and enjoy the local food culture of Munakata, Japan.
+    </p>
+  </section>
+
+  <section class="search-section">
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search restaurants or food..."
+        aria-label="Search restaurants"
+      >
+      <button id="searchButton" data-en="Search" data-ja="検索">
+        Search
+      </button>
+    </div>
+  </section>
+
+  <main>
+    <section id="restaurants">
+
+      <div class="section-heading">
+        <small>FIND YOUR FAVORITE</small>
+        <h2 data-en="Restaurants in Munakata"
+            data-ja="宗像市のレストラン">
+          Restaurants in Munakata
+        </h2>
+        <p data-en="Explore local restaurants and discover your next meal."
+           data-ja="宗像市の飲食店を探して、お気に入りのお店を見つけましょう。">
+          Explore local restaurants and discover your next meal.
+        </p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-button active" data-category="all"
+                data-en="All" data-ja="すべて">All</button>
+        <button class="filter-button" data-category="Japanese"
+                data-en="Japanese" data-ja="日本料理">Japanese</button>
+        <button class="filter-button" data-category="Ramen"
+                data-en="Ramen" data-ja="ラーメン">Ramen</button>
+        <button class="filter-button" data-category="Cafe"
+                data-en="Cafe" data-ja="カフェ">Cafe</button>
+        <button class="filter-button" data-category="Other"
+                data-en="Other" data-ja="その他">Other</button>
+      </div>
+
+      <div class="restaurant-grid" id="restaurantGrid">
+      </div>
+
+      <div class="empty-message" id="emptyMessage">
+        <h3 data-en="No restaurants found."
+            data-ja="レストランが見つかりませんでした。">
+          No restaurants found.
+        </h3>
+        <p data-en="Try another keyword or category."
+           data-ja="別のキーワードやカテゴリーをお試しください。">
+          Try another keyword or category.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="about" id="about">
+      <h2 data-en="About This Website"
+          data-ja="このサイトについて">
+        About This Website
+      </h2>
+      <p data-en="This website was created as part of a language training project to help international visitors discover restaurants in Munakata City, Fukuoka, Japan."
+         data-ja="このサイトは、国内語学研修の活動の一環として、福岡県宗像市を訪れる外国人の方が飲食店を探しやすくするために制作しています。">
+        This website was created as part of a language training project to help international visitors discover restaurants in Munakata City, Fukuoka, Japan.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Munakata Food Guide</p>
+    <p>Discover Munakata, Discover Japan.</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // RESTAURANT DATA
+    // Add actual restaurant information here.
+    // Do not publish unverified information.
+    // ==========================================
+
+    const restaurants = [
+      /*
+      Example structure:
+
+      {
+        name: "Restaurant Name",
+        category: "Japanese",
+        description: "Description of the restaurant.",
+        address: "Restaurant address, Munakata, Fukuoka",
+        features: ["English menu", "Vegetarian options"],
+        emoji: "🍱",
+        map: "https://www.google.com/maps/search/?api=1&query=..."
+      }
+      */
+    ];
+
+    let currentCategory = "all";
+    let currentLanguage = "en";
+
+    const grid = document.getElementById("restaurantGrid");
+    const searchInput = document.getElementById("searchInput");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    function renderRestaurants() {
+      const keyword = searchInput.value.toLowerCase();
+
+      const filtered = restaurants.filter(restaurant => {
+        const matchesCategory =
+          currentCategory === "all" ||
+          restaurant.category === currentCategory;
+
+        const searchText = [
+          restaurant.name,
+          restaurant.category,
+          restaurant.description,
+          restaurant.address,
+          ...(restaurant.features || [])
+        ].join(" ").toLowerCase();
+
+        const matchesKeyword = searchText.includes(keyword);
+
+        return matchesCategory && matchesKeyword;
+      });
+
+      grid.innerHTML = "";
+
+      filtered.forEach(restaurant => {
+        const card = document.createElement("article");
+        card.className = "restaurant-card";
+
+        const image = document.createElement("div");
+        image.className = "restaurant-image";
+        image.textContent = restaurant.emoji || "🍽️";
+
+        const content = document.createElement("div");
+        content.className = "restaurant-content";
+
+        const tag = document.createElement("span");
+        tag.className = "category-tag";
+        tag.textContent = restaurant.category;
+
+        const name = document.createElement("h3");
+        name.textContent = restaurant.name;
+
+        const description = document.createElement("p");
+        description.className = "restaurant-description";
+        description.textContent = restaurant.description;
+
+        const details = document.createElement("div");
+        details.className = "restaurant-details";
+
+        const address = document.createElement("p");
+        address.textContent = "📍 " + restaurant.address;
+        details.appendChild(address);
+
+        (restaurant.features || []).forEach(feature => {
+          const p = document.createElement("p");
+          p.textContent = "✓ " + feature;
+          details.appendChild(p);
+        });
+
+        content.append(tag, name, description, details);
+
+        if (restaurant.map) {
+          const link = document.createElement("a");
+          link.className = "restaurant-link";
+          link.href = restaurant.map;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent =
+            currentLanguage === "en" ? "View Map →" : "地図を見る →";
+          content.appendChild(link);
+        }
+
+        card.append(image, content);
+        grid.appendChild(card);
+      });
+
+      emptyMessage.style.display =
+        filtered.length === 0 ? "block" : "none";
+    }
+
+    document.getElementById("searchButton")
+      .addEventListener("click", renderRestaurants);
+
+    searchInput.addEventListener("input", renderRestaurants);
+
+    document.querySelectorAll(".filter-button")
+      .forEach(button => {
+        button.addEventListener("click", () => {
+          currentCategory = button.dataset.category;
+
+          document.querySelectorAll(".filter-button")
+            .forEach(b => b.classList.remove("active"));
+
+          button.classList.add("active");
+          renderRestaurants();
+        });
+      });
+
+    document.getElementById("languageButton")
+      .addEventListener("click", () => {
+        currentLanguage =
+          currentLanguage === "en" ? "ja" : "en";
+
+        document.documentElement.lang = currentLanguage;
+
+        document.querySelectorAll("[data-en]").forEach(element => {
+          element.textContent = element.dataset[currentLanguage];
+        });
+
+        searchInput.placeholder =
+          currentLanguage === "en"
+            ? "Search restaurants or food..."
+            : "レストラン名や料理を検索...";
+
+        document.getElementById("languageButton").textContent =
+          currentLanguage === "en" ? "日本語" : "English";
+
+        renderRestaurants();
+      });
+
+    renderRestaurants();
+  </script>
+
+</body>
+</html>
